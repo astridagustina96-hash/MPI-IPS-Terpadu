@@ -5,8 +5,8 @@ document.addEventListener("DOMContentLoaded", async function() {
     // =========================================================
     // KONFIGURASI SUPABASE (GANTI DENGAN KUNCI DARI DASHBOARD ANDA)
     // =========================================================
-    const SUPABASE_URL = "sb_publishable_KomLf50IWPe02eF9u8bYag_nubcMNiR";
-    const SUPABASE_ANON_KEY = "sb_publishable_KomLf50IWPe02eF9u8bYag_nubcMNiR";
+    const SUPABASE_URL = "TEMPEL_PROJECT_URL_SUPABASE_ANDA_DI_SINI";
+    const SUPABASE_ANON_KEY = "TEMPEL_ANON_PUBLIC_KEY_SUPABASE_ANDA_DI_SINI";
 
     const supabaseClient = (SUPABASE_URL.startsWith("http") && window.supabase)
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -19,49 +19,137 @@ document.addEventListener("DOMContentLoaded", async function() {
         { babIcon: "🍇", bgSoft: "#ede9fe", subIcons: ["🍓", "🫐", "🍑", "🌸"] }
     ];
 
-    const baseData = window.MPI_BAB_LIST || [];
-    let curriculumData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(baseData));
-
-    // Muat data terbaru dari Supabase jika sudah terhubung
-    async function loadFromSupabase() {
-        if (!supabaseClient) return;
-        try {
-            const { data, error } = await supabaseClient
-                .from('mpi_curriculum')
-                .select('data')
-                .eq('id', 'main_ips_data')
-                .single();
-
-            if (!error && data && Array.isArray(data.data) && data.data.length > 0) {
-                curriculumData = data.data;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(curriculumData));
-                renderLandingRoadmap();
-            } else if (error && error.code === 'PGRST116') {
-                // Jika database masih kosong, unggah otomatis data awal dari folder data/
-                await saveToSupabase(curriculumData);
-            }
-        } catch (err) {
-            console.warn("Mode offline aktif, menggunakan data lokal.", err);
+    // DATA CADANGAN OTOMATIS (AGAR KARTU BAB 1-4 SELALU MUNCUL)
+    const fallbackData = [
+        {
+            babNumber: "BAB 1",
+            domain: "Geografi & Konektivitas",
+            babTitle: "Kondisi Geografis dan Pelestarian Sumber Daya Alam",
+            color: "#0284c7",
+            icon: "🍍",
+            subBabs: [
+                {
+                    code: "Sub-Bab 1.1",
+                    subTitle: "Letak Geografis & Iklim Muson",
+                    materiTitle: "Pengaruh Posisi Silang Indonesia terhadap Iklim dan Pelayaran",
+                    litHeading: "Keuntungan Posisi Silang & Angin Muson",
+                    litBody: "Indonesia terletak di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik. Posisi silang ini menjadikan Indonesia jalur perdagangan dunia sekaligus memengaruhi pola angin muson barat (musim hujan) dan angin muson timur (musim kemarau).",
+                    youtubeUrl: "",
+                    defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#0f172a;"><circle cx="180" cy="95" r="55" fill="#0284c7" opacity="0.3"/><text x="180" y="92" fill="#38bdf8" font-size="15" font-weight="bold" text-anchor="middle">POSISI SILANG INDONESIA</text><text x="180" y="114" fill="#e2e8f0" font-size="11" text-anchor="middle">Asia – Australia | Hindia – Pasifik</text></svg>`,
+                    mediaCaption: "Ilustrasi posisi silang wilayah kepulauan Indonesia.",
+                    threadPairs: [
+                        { id: "t1", emoji: "🌧️", imgLabel: "Angin Muson Barat", text: "Bertiup Oktober–April dari Asia membawa uap air (musim hujan)." },
+                        { id: "t2", emoji: "☀️", imgLabel: "Angin Muson Timur", text: "Bertiup April–Oktober dari Australia yang kering (musim kemarau)." },
+                        { id: "t3", emoji: "🚢", imgLabel: "Posisi Silang", text: "Menjadikan perairan Indonesia jalur transit pelayaran internasional." }
+                    ],
+                    dragItems: [
+                        { id: "d1", emoji: "🌾", label: "Pertanian Padi", targetDesc: "Cocok ditanam pada awal musim hujan saat pasokan air melimpah." },
+                        { id: "d2", emoji: "⚓", label: "Pelabuhan Hub", targetDesc: "Dikembangkan di Selat Malaka untuk melayani kapal dagang dunia." },
+                        { id: "d3", emoji: "☀️", label: "Tambak Garam", targetDesc: "Optimal diproduksi nelayan pesisir saat puncak musim kemarau." }
+                    ],
+                    reflectionQ: "Bagaimana perubahan pola musim hujan dan kemarau berdampak pada petani di daerah tempat tinggalmu?"
+                }
+            ]
+        },
+        {
+            babNumber: "BAB 2",
+            domain: "Sejarah & Kemajemukan",
+            babTitle: "Kemajemukan Masyarakat Indonesia & Jalur Rempah",
+            color: "#d97706",
+            icon: "🍊",
+            subBabs: [
+                {
+                    code: "Sub-Bab 2.1",
+                    subTitle: "Jalur Rempah Nusantara",
+                    materiTitle: "Nusantara sebagai Poros Perdagangan Rempah Dunia",
+                    litHeading: "Emas Hijau yang Menghubungkan Dunia",
+                    litBody: "Cengkih, pala, dan lada dari kepulauan Nusantara menarik pedagang dari Tiongkok, India, Arab, hingga Eropa. Interaksi di pelabuhan dagang melahirkan akulturasi budaya dan bahasa yang memperkaya identitas bangsa.",
+                    youtubeUrl: "",
+                    defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#451a03;"><text x="180" y="92" fill="#fbbf24" font-size="15" font-weight="bold" text-anchor="middle">JALUR REMPAH NUSANTARA</text><text x="180" y="114" fill="#fde68a" font-size="11" text-anchor="middle">Maluku • Sumatra • Jawa • Dunia</text></svg>`,
+                    mediaCaption: "Jaringan pelayaran rempah kepulauan Nusantara.",
+                    threadPairs: [
+                        { id: "t1", emoji: "🌿", imgLabel: "Cengkih & Pala", text: "Komoditas rempah endemik dari Kepulauan Maluku." },
+                        { id: "t2", emoji: "🕌", imgLabel: "Akulturasi Budaya", text: "Perpaduan budaya lokal dan pendatang di kota pelabuhan." },
+                        { id: "t3", emoji: "⛵", imgLabel: "Perahu Pinisi", text: "Teknologi maritim kebanggaan pelaut Nusantara." }
+                    ],
+                    dragItems: [
+                        { id: "d1", emoji: "🤝", label: "Toleransi", targetDesc: "Sikap saling menghormati keragaman suku dan agama hasil interaksi sejarah." },
+                        { id: "d2", emoji: "🏛️", label: "Cagar Budaya", targetDesc: "Pelestarian bangunan pelabuhan kuno sebagai wisata edukasi sejarah." }
+                    ],
+                    reflectionQ: "Mengapa perdagangan rempah di masa lalu mampu menciptakan masyarakat Indonesia yang majemuk?"
+                }
+            ]
+        },
+        {
+            babNumber: "BAB 3",
+            domain: "Ekonomi & Kesejahteraan",
+            babTitle: "Pemanfaatan Sumber Daya & Ekonomi Digital",
+            color: "#059669",
+            icon: "🍉",
+            subBabs: [
+                {
+                    code: "Sub-Bab 3.1",
+                    subTitle: "Hilirisasi & UMKM Digital",
+                    materiTitle: "Meningkatkan Nilai Tambah Komoditas Lokal",
+                    litHeading: "Dari Bahan Mentah Menjadi Produk Unggulan",
+                    litBody: "Pengolahan bahan mentah menjadi barang jadi (hilirisasi) dan pemasaran melalui lokapasar digital membantu pelaku UMKM menjangkau konsumen nasional maupun global dengan nilai jual lebih tinggi.",
+                    youtubeUrl: "",
+                    defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#064e3b;"><text x="180" y="92" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">EKONOMI KREATIF &amp; DIGITAL</text><text x="180" y="114" fill="#a7f3d0" font-size="11" text-anchor="middle">Nilai Tambah • Inovasi • Akses Pasar</text></svg>`,
+                    mediaCaption: "Transformasi ekonomi lokal menuju pasar digital.",
+                    threadPairs: [
+                        { id: "t1", emoji: "🏭", imgLabel: "Hilirisasi", text: "Mengolah bahan mentah menjadi produk bernilai jual tinggi." },
+                        { id: "t2", emoji: "📱", imgLabel: "Lokapasar Digital", text: "Memperluas jangkauan pemasaran UMKM tanpa batas wilayah." }
+                    ],
+                    dragItems: [
+                        { id: "d1", emoji: "📦", label: "Kemasan Modern", targetDesc: "Meningkatkan daya tarik produk pangan lokal di pasar modern." },
+                        { id: "d2", emoji: "💳", label: "Pembayaran QRIS", targetDesc: "Memudahkan transaksi non-tunai bagi pedagang kecil." }
+                    ],
+                    reflectionQ: "Produk lokal apa di daerahmu yang berpotensi dikembangkan melalui pemasaran digital?"
+                }
+            ]
+        },
+        {
+            babNumber: "BAB 4",
+            domain: "Sosiologi & Perubahan Sosial",
+            babTitle: "Dinamika Perubahan Sosial & Kearifan Lokal",
+            color: "#7c3aed",
+            icon: "🍇",
+            subBabs: [
+                {
+                    code: "Sub-Bab 4.1",
+                    subTitle: "Kearifan Lokal di Era Global",
+                    materiTitle: "Menjaga Nilai Gotong Royong di Tengah Modernisasi",
+                    litHeading: "Filter Budaya di Era Arus Informasi Global",
+                    litBody: "Globalisasi mempercepat pertukaran budaya dan teknologi. Nilai kearifan lokal seperti musyawarah, gotong royong, dan pelestarian alam berfungsi sebagai penyaring agar modernisasi tetap selaras dengan jati diri bangsa.",
+                    youtubeUrl: "",
+                    defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#2e1065;"><text x="180" y="92" fill="#c4b5fd" font-size="15" font-weight="bold" text-anchor="middle">KEARIFAN LOKAL &amp; GLOBALISASI</text><text x="180" y="114" fill="#ddd6fe" font-size="11" text-anchor="middle">Adaptif Teknologi • Berakar pada Budaya</text></svg>`,
+                    mediaCaption: "Harmoni nilai lokal dan kemajuan teknologi.",
+                    threadPairs: [
+                        { id: "t1", emoji: "🤲", imgLabel: "Gotong Royong", text: "Modal sosial masyarakat dalam menyelesaikan masalah bersama." },
+                        { id: "t2", emoji: "🌐", imgLabel: "Globalisasi", text: "Keterhubungan masyarakat dunia melalui teknologi komunikasi." }
+                    ],
+                    dragItems: [
+                        { id: "d1", emoji: "🌱", label: "Subak / Adat Alam", targetDesc: "Sistem pembagian air tradisional yang menjaga kelestarian lingkungan." },
+                        { id: "d2", emoji: "🛡️", label: "Literasi Digital", targetDesc: "Kemampuan menyaring informasi hoaks di media sosial." }
+                    ],
+                    reflectionQ: "Sebutkan satu tradisi gotong royong di lingkunganmu yang masih bertahan hingga sekarang!"
+                }
+            ]
         }
-    }
-
-    async function saveToSupabase(dataToSave) {
-        if (!supabaseClient) return false;
-        const { error } = await supabaseClient
-            .from('mpi_curriculum')
-            .upsert({ id: 'main_ips_data', data: dataToSave, updated_at: new Date().toISOString() });
-        return !error;
-    }
-
-    const defaultFruitThemes = [
-        { babIcon: "🍍", bgSoft: "#e0f2fe", subIcons: ["🥭", "🥥", "🍌", "🌴"] },
-        { babIcon: "🍊", bgSoft: "#fef3c7", subIcons: ["🍋", "🍎", "🍒", "🌰"] },
-        { babIcon: "🍉", bgSoft: "#d1fae5", subIcons: ["🥑", "🥝", "🍈", "🍐"] },
-        { babIcon: "🍇", bgSoft: "#ede9fe", subIcons: ["🍓", "🫐", "🍑", "🌸"] }
     ];
 
-    const baseData = window.MPI_BAB_LIST || [];
-    let curriculumData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(baseData));
+    const baseData = (window.MPI_BAB_LIST && window.MPI_BAB_LIST.length > 0)
+        ? window.MPI_BAB_LIST
+        : fallbackData;
+
+    let savedLocal = null;
+    try {
+        savedLocal = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    } catch (e) {}
+
+    let curriculumData = (Array.isArray(savedLocal) && savedLocal.length > 0)
+        ? savedLocal
+        : JSON.parse(JSON.stringify(baseData));
 
     let currentBabIdx = 0;
     let currentSubIdx = 0;
@@ -77,6 +165,35 @@ document.addEventListener("DOMContentLoaded", async function() {
     let savedNotes = {};
     let scoredNotesSet = new Set();
     let completedQuizzesSet = new Set();
+
+    async function loadFromSupabase() {
+        if (!supabaseClient) return;
+        try {
+            const { data, error } = await supabaseClient
+                .from('mpi_curriculum')
+                .select('data')
+                .eq('id', 'main_ips_data')
+                .single();
+
+            if (!error && data && Array.isArray(data.data) && data.data.length > 0) {
+                curriculumData = data.data;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(curriculumData));
+                renderLandingRoadmap();
+            } else if (curriculumData.length > 0) {
+                await saveToSupabase(curriculumData);
+            }
+        } catch (err) {
+            console.warn("Mode lokal aktif:", err);
+        }
+    }
+
+    async function saveToSupabase(dataToSave) {
+        if (!supabaseClient) return false;
+        const { error } = await supabaseClient
+            .from('mpi_curriculum')
+            .upsert({ id: 'main_ips_data', data: dataToSave, updated_at: new Date().toISOString() });
+        return !error;
+    }
 
     function getBabIcon(bab, idx) {
         return bab.icon || (defaultFruitThemes[idx] ? defaultFruitThemes[idx].babIcon : "🍏");
@@ -239,7 +356,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Tombol langsung buka Evaluasi Akhir Bab dari Sidebar
     document.getElementById('btn-sidebar-bab-exam').addEventListener('click', () => {
         switchStageMode('aktivitas');
         switchActivitySubTab('bab');
@@ -285,7 +401,6 @@ document.addEventListener("DOMContentLoaded", async function() {
                 type: "esai",
                 question: "Esai Singkat: Tuliskan satu kata kunci utama yang menjadi solusi atau inti dari materi pada sub-bab ini!",
                 keywords: ["konektivitas", "interaksi", "rempah", "hilirisasi", "berkelanjutan", "kearifan", "lokal", "muson", "adaptasi", "kolaborasi"],
-                sampleAnswer: "Konektivitas / Interaksi / Pengelolaan Berkelanjutan",
                 explanation: "Jawaban mencakup kata kunci konsep utama pada wacana literasi."
             }
         ];
@@ -327,7 +442,6 @@ document.addEventListener("DOMContentLoaded", async function() {
                 type: "esai",
                 question: `[Esai Singkat ${bab.babNumber}] Sebutkan satu contoh nyata penerapan materi ${bab.babTitle} di lingkungan tempat tinggalmu!`,
                 keywords: ["pasar", "desa", "kota", "petani", "nelayan", "budaya", "tradisi", "gotong", "royong", "teknologi", "lingkungan", "sekolah", "jalan", "perdagangan", "wisata"],
-                sampleAnswer: "Contoh: Kerja sama distribusi hasil panen petani desa ke pasar kota menggunakan transportasi dan aplikasi digital.",
                 explanation: "Jawaban menunjukkan keterkaitan konsep materi dengan fenomena nyata di lingkungan sekitar."
             }
         ];
@@ -337,7 +451,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         const container = document.getElementById(containerId);
         container.innerHTML = '';
 
-        // Jika Guru mengisi Link Google Form, tampilkan Google Form Embed
         if (gformUrl && gformUrl.trim() !== "") {
             const embedLink = formatGoogleFormEmbed(gformUrl.trim());
             container.innerHTML = `
@@ -357,7 +470,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             return;
         }
 
-        // Jika tidak memakai Google Form, tampilkan Soal Interaktif Langsung (PG, PG Kompleks, B/S, Esai Singkat)
         let html = `
             <div class="quiz-wrapper">
                 <div class="quiz-header-box">
@@ -468,6 +580,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     // =========================================================
     function renderLandingRoadmap() {
         const container = document.getElementById('landing-roadmap');
+        if (!container) return;
         container.innerHTML = '';
         curriculumData.forEach((bab, idx) => {
             const heroIcon = getBabIcon(bab, idx);
@@ -807,7 +920,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 
     // =========================================================
-    // ADMIN GURU
+    // ADMIN GURU (TERHUBUNG SUPABASE CLOUD)
     // =========================================================
     const btnToggleAdmin = document.getElementById('btn-toggle-admin');
     const loginModal = document.getElementById('login-modal');
@@ -989,7 +1102,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         if (cloudSuccess) {
             showAdminToast("☁️ Berhasil tersimpan online di Supabase! Semua siswa langsung melihat versi terbaru.");
         } else {
-            showAdminToast("💾 Tersimpan lokal (cek kembali URL/Key Supabase jika ingin sinkron cloud).");
+            showAdminToast("💾 Tersimpan di browser (isi URL & Key Supabase di baris 8-9 app.js agar tersimpan online).");
         }
     });
 
@@ -1004,18 +1117,19 @@ document.addEventListener("DOMContentLoaded", async function() {
         a.href = URL.createObjectURL(blob);
         a.download = fileName;
         a.click();
-        showAdminToast(`📥 File '${fileName}' terunduh! Simpan ke dalam folder data/ untuk memperbarui permanen.`);
+        showAdminToast(`📥 File '${fileName}' terunduh!`);
     });
 
-    document.getElementById('btn-reset-all-data').addEventListener('click', () => {
-        if (confirm("Kembalikan seluruh materi ke isi file folder data/?")) {
+    document.getElementById('btn-reset-all-data').addEventListener('click', async () => {
+        if (confirm("Kembalikan seluruh materi ke pengaturan awal?")) {
             localStorage.removeItem(STORAGE_KEY);
             curriculumData = JSON.parse(JSON.stringify(baseData));
+            await saveToSupabase(curriculumData);
             currentBabIdx = 0;
             currentSubIdx = 0;
             populateAdminSelectors();
             loadSubBabToForm();
-            showAdminToast("↺ Direset ke file folder data/.");
+            showAdminToast("↺ Direset ke awal.");
         }
     });
 
@@ -1025,6 +1139,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         setTimeout(() => { el.innerText = ''; }, 6000);
     }
 
-    await loadFromSupabase();
     renderLandingRoadmap();
+    await loadFromSupabase();
 });
