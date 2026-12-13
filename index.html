@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI IPS Terpadu: Materi &amp; 4 Jalur Latihan Terpisah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="logo-area">
+            <h1>📘 MEDIA PEMBELAJARAN INTERAKTIF IPS</h1>
+        </div>
+        <div class="top-controls">
+            <div class="progress-pill">⭐ Poin Aktivitas: <span id="score-val">0</span></div>
+            <button type="button" class="btn-admin-trigger" id="btn-toggle-admin">🔐 Admin Guru</button>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-card">
+            <div style="font-size:2.4rem; margin-bottom:8px;">🔐</div>
+            <h3>Login Admin Guru</h3>
+            <p style="font-size:0.9rem; color:#475569; margin-top:6px;">Masukkan PIN Admin untuk mengedit materi, soal PG/Kompleks/B-S/Esai, atau link Google Form.<br><small>(PIN Default: <strong>1234</strong>)</small></p>
+            <input type="password" id="admin-pin-input" placeholder="••••" maxlength="10">
+            <div id="login-error" style="color:#dc2626; font-size:0.85rem; margin-bottom:10px; display:none;">PIN salah! Coba lagi.</div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button type="button" class="btn-action" style="background:#64748b;" id="btn-cancel-login">Batal</button>
+                <button type="button" class="btn-action" style="background:#0284c7;" id="btn-submit-login">Masuk Editor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL EDITOR ADMIN GURU -->
+    <section id="admin-panel-view">
+        <div class="admin-container">
+            <div class="admin-header">
+                <div>
+                    <h2>🛠️ Panel Editor Materi &amp; Evaluasi (Mode Admin)</h2>
+                    <p style="font-size:0.88rem; opacity:0.85;">Kelola materi literasi, video YouTube, aktivitas pemahaman/kontekstual, serta soal evaluasi Sub-Bab &amp; Bab.</p>
+                </div>
+                <button type="button" class="btn-back-home" id="btn-exit-admin">Keluar Mode Admin ➔</button>
+            </div>
+
+            <div class="admin-toolbar">
+                <label style="font-weight:700;">Pilih Bagian:</label>
+                <select id="admin-select-bab"></select>
+                <select id="admin-select-sub"></select>
+                <button type="button" class="btn-action" style="margin:0; background:#059669;" id="btn-add-subbab">+ Tambah Sub-Bab</button>
+            </div>
+
+            <div class="admin-form-body">
+                <div class="form-section">
+                    <h4>1. Identitas Bab &amp; Sub-Bab</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Judul Utama Bab</label>
+                            <input type="text" id="edit-bab-title">
+                        </div>
+                        <div class="form-group">
+                            <label>Kode &amp; Nama Sub-Bab</label>
+                            <div style="display:flex; gap:8px;">
+                                <input type="text" id="edit-sub-code" style="width:35%;">
+                                <input type="text" id="edit-sub-title" style="width:65%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Judul Materi Utama</label>
+                        <input type="text" id="edit-materi-title">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>2. Kolom Teks Literasi &amp; Video YouTube</h4>
+                    <div class="form-group">
+                        <label>Judul Wacana Literasi</label>
+                        <input type="text" id="edit-lit-heading">
+                    </div>
+                    <div class="form-group">
+                        <label>Isi Teks Bacaan Literasi</label>
+                        <textarea id="edit-lit-body"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Link Video YouTube (Kosongkan jika memakai ilustrasi bawaan)</label>
+                        <input type="text" id="edit-youtube-url" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan / Caption Media</label>
+                        <input type="text" id="edit-media-caption">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>3. Latihan Pemahaman (Pasangan Benang)</h4>
+                    <div id="edit-thread-list"></div>
+                </div>
+
+                <div class="form-section">
+                    <h4>4. Latihan Kontekstual (Drag &amp; Drop + Pertanyaan Analisis)</h4>
+                    <div id="edit-drag-list"></div>
+                    <div class="form-group" style="margin-top:10px;">
+                        <label>Pertanyaan Analisis Kontekstual</label>
+                        <input type="text" id="edit-reflection-q">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>5. Opsi Google Form (Opsional — Jika Diisi, Halaman Latihan Akan Menampilkan Google Form)</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Link Google Form Latihan Sub-Bab Ini</label>
+                            <input type="text" id="edit-sub-gform" placeholder="https://docs.google.com/forms/d/e/.../viewform">
+                        </div>
+                        <div class="form-group">
+                            <label>Link Google Form Evaluasi Akhir Bab Ini</label>
+                            <input type="text" id="edit-bab-gform" placeholder="https://docs.google.com/forms/d/e/.../viewform">
+                        </div>
+                    </div>
+                    <small style="color:#475569;">*Kosongkan kolom link di atas jika ingin menggunakan soal interaktif bawaan (PG, PG Kompleks, Benar/Salah, Esai Singkat) yang langsung dinilai otomatis di halaman.</small>
+                </div>
+
+                <div class="admin-actions-bar">
+                    <button type="button" class="btn-save-admin" id="btn-save-changes">💾 Simpan Perubahan di Browser</button>
+                    <button type="button" class="btn-export-html" id="btn-download-bab-js">📥 Unduh File JS Bab Ini (Timpa di Folder data/)</button>
+                    <button type="button" class="btn-reset-default" id="btn-reset-all-data">↺ Reset Semua</button>
+                </div>
+                <div id="admin-toast" style="font-weight:700; color:#059669; font-size:0.95rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN 1: PETA GELOMBANG DENGAN ANIMASI BERGERAK -->
+    <section id="landing-view">
+        <!-- Lapisan Animasi Ikon Buah & Gelembung Melayang -->
+        <div class="floating-bg-items" aria-hidden="true">
+            <span>🍍</span>
+            <span>🌍</span>
+            <span>🍊</span>
+            <span>🌿</span>
+            <span>🍉</span>
+            <span>🧭</span>
+            <span>🍇</span>
+            <span>🥭</span>
+            <span>☀️</span>
+            <span>🥥</span>
+        </div>
+
+        <div class="landing-center">
+            <h2>Peta Eksplorasi Materi IPS Terpadu</h2>
+            <p>Klik salah satu <strong>Gelombang Bab</strong> di bawah ini untuk memulai eksplorasi materi dan rangkaian latihan bertahap.</p>
+            <div class="wave-roadmap" id="landing-roadmap"></div>
+        </div>
+        <div class="wave-footer-svg">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.86,195.86,105.51,239.29,95.93,280.14,72.18,321.39,56.44Z" fill="rgba(255,255,255,0.16)"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2: RUANG BELAJAR (MATERI TERPISAH DARI 4 JALUR AKTIVITAS) -->
+    <section id="learning-view">
+        <div class="learning-topbar">
+            <button type="button" class="btn-back-home" id="btn-back-home">← Kembali ke Peta Bab</button>
+            <div class="mini-bab-tabs" id="mini-bab-tabs"></div>
+        </div>
+
+        <main class="workspace">
+            <aside class="subbab-sidebar">
+                <div class="sidebar-header">
+                    <small id="sidebar-bab-label" style="font-weight: 800;">BAB 1</small>
+                    <h3 id="sidebar-bab-title" style="font-size: 1.1rem; margin-top: 2px;">Judul Bab</h3>
+                </div>
+                <div class="subbab-list" id="subbab-container"></div>
+
+                <!-- TOMBOL LANGSUNG EVALUASI AKHIR BAB DI SIDEBAR -->
+                <button type="button" class="btn-bab-exam-sidebar" id="btn-sidebar-bab-exam">
+                    🏆 Evaluasi Akhir Bab
+                </button>
+            </aside>
+
+            <div class="content-stage">
+                <div class="stage-banner" id="stage-banner"></div>
+
+                <!-- SAKELAR UTAMA: MATERI VS AKTIVITAS -->
+                <div class="stage-mode-switcher">
+                    <button type="button" class="mode-tab-btn active-mode" id="tab-only-materi">📖 1. Materi &amp; Visual</button>
+                    <button type="button" class="mode-tab-btn" id="tab-only-aktivitas">🎯 2. Ruang Aktivitas &amp; Latihan</button>
+                </div>
+
+                <div class="stage-body">
+                    <!-- PANE A: HANYA MATERI -->
+                    <div id="pane-materi" class="view-pane active-pane">
+                        <div class="literacy-media-grid">
+                            <div class="literacy-card">
+                                <span class="section-label" style="background:#e0f2fe; color:#0369a1;">📖 KOLOM TEKS LITERASI</span>
+                                <h4 id="lit-heading"></h4>
+                                <p id="lit-body"></p>
+                            </div>
+                            <div class="media-card">
+                                <div>
+                                    <span class="section-label" style="background:#334155; color:#38bdf8;">🎬 VISUAL &amp; VIDEO MATERI</span>
+                                    <div class="media-frame" id="media-container"></div>
+                                </div>
+                                <p class="media-caption" id="media-caption"></p>
+                            </div>
+                        </div>
+                        <div class="cta-to-activity-box">
+                            <div>
+                                <strong style="color:#065f46; display:block;">Sudah selesai menyimak materi ini?</strong>
+                                <span style="font-size:0.88rem; color:#047857;">Pilih jalur latihan pemahaman, kontekstual, uji sub-bab, atau evaluasi bab.</span>
+                            </div>
+                            <button type="button" class="btn-go-activity" id="btn-jump-activity">Masuk ke Ruang Latihan ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- PANE B: RUANG AKTIVITAS DENGAN 4 SUB-TAB TERPISAH -->
+                    <div id="pane-aktivitas" class="view-pane">
+                        <div class="activity-topbar-nav">
+                            <button type="button" class="btn-action" id="btn-jump-materi" style="margin:0; background:#e2e8f0; color:#0f172a;">← Kembali Baca Materi</button>
+                        </div>
+
+                        <!-- 4 TOMBOL PEMISAH JENIS AKTIVITAS -->
+                        <div class="activity-subtabs">
+                            <button type="button" class="act-subtab active-act" data-act="pemahaman">
+                                🧶 1. Latihan Pemahaman
+                            </button>
+                            <button type="button" class="act-subtab" data-act="kontekstual">
+                                🖐️ 2. Latihan Kontekstual
+                            </button>
+                            <button type="button" class="act-subtab" data-act="subbab">
+                                📝 3. Latihan Per Sub-Bab
+                            </button>
+                            <button type="button" class="act-subtab" data-act="bab">
+                                🏆 4. Evaluasi Per Bab
+                            </button>
+                        </div>
+
+                        <!-- SUB-PANE 1: LATIHAN PEMAHAMAN (MENJODOHKAN BENANG) -->
+                        <div id="act-pane-pemahaman" class="act-pane active-act-pane">
+                            <div class="activity-box thread-box">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <div>
+                                        <span class="section-label" style="background:#0284c7; color:white;">🧶 LATIHAN PEMAHAMAN KONSEP</span>
+                                        <p style="font-size:0.9rem; color:#0369a1;">Hubungkan gambar konsep di kolom kiri dengan definisi yang tepat di kolom kanan!</p>
+                                    </div>
+                                    <button type="button" class="btn-action" id="btn-reset-thread" style="background:#0284c7; margin:0;">Reset Benang</button>
+                                </div>
+                                <div class="thread-arena" id="thread-arena">
+                                    <svg class="thread-svg-layer" id="thread-svg"></svg>
+                                    <div class="thread-col" id="thread-left"></div>
+                                    <div class="thread-col" id="thread-right"></div>
+                                </div>
+                                <div id="thread-status" style="margin-top:12px; font-weight:700; font-size:0.9rem; color:#059669;"></div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-PANE 2: LATIHAN KONTEKSTUAL (DRAG & DROP + STUDI KASUS) -->
+                        <div id="act-pane-kontekstual" class="act-pane">
+                            <div class="activity-box drag-box">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                    <div>
+                                        <span class="section-label" style="background:#d97706; color:white;">🖐️ LATIHAN KONTEKSTUAL (PENERAPAN KASUS)</span>
+                                        <p style="font-size:0.9rem; color:#92400e;">Seret kartu solusi/konsep ke kotak studi kasus yang tepat di bawah ini.</p>
+                                    </div>
+                                    <button type="button" class="btn-action" id="btn-reset-drag" style="background:#d97706; margin:0;">Reset Kartu</button>
+                                </div>
+                                <div class="drag-source-pool" id="drag-pool"></div>
+                                <div class="drop-targets-grid" id="drop-zones"></div>
+                                <div id="drag-status" style="margin-top:12px; font-weight:700; font-size:0.9rem; color:#059669;"></div>
+                            </div>
+
+                            <div class="activity-box reflection-box">
+                                <span class="section-label" style="background:#7c3aed; color:white;">✍️ ANALISIS STUDI KASUS KONTEKSTUAL</span>
+                                <p id="reflection-prompt" style="font-weight:700; color:#4c1d95; font-size:0.95rem;"></p>
+                                <textarea id="student-note" class="reflection-input" placeholder="Ketik jawaban analisismu berdasarkan konteks lingkungan sekitar..."></textarea>
+                                <button type="button" class="btn-action" id="btn-save-note" style="background:#7c3aed;">Simpan Jawaban Analisis (+15 Poin)</button>
+                                <span id="save-status" style="margin-left:10px; font-size:0.85rem; font-weight:700;"></span>
+                            </div>
+                        </div>
+
+                        <!-- SUB-PANE 3: LATIHAN PER SUB-BAB (PG, PG KOMPLEKS, B/S, ESAI / GOOGLE FORM) -->
+                        <div id="act-pane-subbab" class="act-pane">
+                            <div id="subbab-quiz-container"></div>
+                        </div>
+
+                        <!-- SUB-PANE 4: EVALUASI PER BAB (PG, PG KOMPLEKS, B/S, ESAI / GOOGLE FORM) -->
+                        <div id="act-pane-bab" class="act-pane">
+                            <div id="bab-quiz-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="nav-footer">
+                        <button type="button" class="btn-nav" id="prev-btn">⬅ Sub-Bab Sebelumnya</button>
+                        <button type="button" class="btn-nav" id="next-btn">Sub-Bab Selanjutnya ➔</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- POP-UP REAKSI JAWABAN BENAR / BELUM TEPAT -->
+    <div id="reaction-popup" class="reaction-overlay">
+        <div id="reaction-card" class="reaction-box">
+            <div id="reaction-emoji" class="reaction-emoji">🎉</div>
+            <h3 id="reaction-title" class="reaction-title">Luar Biasa!</h3>
+            <p id="reaction-desc" class="reaction-desc">Jawabanmu tepat sekali!</p>
+            <div id="reaction-badge" class="reaction-badge">+10 Poin ⭐</div>
+        </div>
+    </div>
+
+    <!-- MEMUAT SUPABASE CLIENT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- MEMUAT DATA MATERI & SOAL BAWAAN -->
+    <script>window.MPI_BAB_LIST = [];</script>
+    <script src="data/bab1.js"></script>
+    <script src="data/bab2.js"></script>
+    <script src="data/bab3.js"></script>
+    <script src="data/bab4.js"></script>
+
+    <!-- MEMUAT LOGIKA UTAMA APLIKASI -->
+    <script src="app.js"></script>
+</body>
+</html>
