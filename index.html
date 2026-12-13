@@ -23,16 +23,16 @@
         <div class="modal-card">
             <div style="font-size:2.4rem; margin-bottom:8px;">🔐</div>
             <h3>Login Admin Guru</h3>
-            <p style="font-size:0.9rem; color:#475569; margin-top:6px;">Masukkan PIN Admin untuk mengedit materi, soal PG/Kompleks/B-S/Esai, atau link Google Form.<br><small>(PIN Default: <strong>1234</strong>)</small></p>
-            <input type="password" id="admin-pin-input" placeholder="••••" maxlength="10">
-            <div id="login-error" style="color:#dc2626; font-size:0.85rem; margin-bottom:10px; display:none;">PIN salah! Coba lagi.</div>
+            <p style="font-size:0.9rem; color:#475569; margin-top:6px;">Masukkan PIN khusus Admin untuk mengelola materi dan soal.</p>
+            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN" maxlength="12" autocomplete="off">
+            <div id="login-error" style="color:#dc2626; font-size:0.85rem; margin-bottom:10px; display:none;">PIN salah! Akses ditolak.</div>
             <div style="display:flex; gap:10px; justify-content:center;">
                 <button type="button" class="btn-action" style="background:#64748b;" id="btn-cancel-login">Batal</button>
                 <button type="button" class="btn-action" style="background:#0284c7;" id="btn-submit-login">Masuk Editor</button>
             </div>
         </div>
     </div>
-
+    
     <!-- PANEL EDITOR ADMIN GURU -->
     <section id="admin-panel-view">
         <div class="admin-container">
