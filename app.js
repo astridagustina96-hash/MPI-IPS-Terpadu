@@ -1,12 +1,12 @@
 document.addEventListener("DOMContentLoaded", async function() {
-    const ADMIN_PIN = "1234";
+    const ADMIN_PIN = "98765";
     const STORAGE_KEY = "mpi_ips_modular_v3";
 
     // =========================================================
     // KONFIGURASI SUPABASE (GANTI DENGAN KUNCI DARI DASHBOARD ANDA)
     // =========================================================
-    const SUPABASE_URL = "TEMPEL_PROJECT_URL_SUPABASE_ANDA_DI_SINI";
-    const SUPABASE_ANON_KEY = "TEMPEL_ANON_PUBLIC_KEY_SUPABASE_ANDA_DI_SINI";
+    const SUPABASE_URL = "https://xfgdgrpjuxvvtbikyksl.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_secret_1TnDwTuzlHDlSphv7TzwHA_-yOIxv9_";
 
     const supabaseClient = (SUPABASE_URL.startsWith("http") && window.supabase)
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
