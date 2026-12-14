@@ -1,12 +1,12 @@
 document.addEventListener("DOMContentLoaded", async function() {
-    const ADMIN_PIN = "98765";
+    const ADMIN_PIN = "1234";
     const STORAGE_KEY = "mpi_ips_modular_v3";
 
     // =========================================================
-    // KONFIGURASI SUPABASE (GANTI DENGAN KUNCI DARI DASHBOARD ANDA)
+    // KONFIGURASI SUPABASE (ISI DENGAN KUNCI PROJECT ANDA)
     // =========================================================
-    const SUPABASE_URL = "https://xfgdgrpjuxvvtbikyksl.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_secret_1TnDwTuzlHDlSphv7TzwHA_-yOIxv9_";
+    const SUPABASE_URL = "TEMPEL_PROJECT_URL_SUPABASE_ANDA_DI_SINI";
+    const SUPABASE_ANON_KEY = "TEMPEL_ANON_PUBLIC_KEY_SUPABASE_ANDA_DI_SINI";
 
     const supabaseClient = (SUPABASE_URL.startsWith("http") && window.supabase)
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         { babIcon: "🍇", bgSoft: "#ede9fe", subIcons: ["🍓", "🫐", "🍑", "🌸"] }
     ];
 
-    // DATA CADANGAN OTOMATIS (AGAR KARTU BAB 1-4 SELALU MUNCUL)
     const fallbackData = [
         {
             babNumber: "BAB 1",
@@ -38,14 +37,14 @@ document.addEventListener("DOMContentLoaded", async function() {
                     defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#0f172a;"><circle cx="180" cy="95" r="55" fill="#0284c7" opacity="0.3"/><text x="180" y="92" fill="#38bdf8" font-size="15" font-weight="bold" text-anchor="middle">POSISI SILANG INDONESIA</text><text x="180" y="114" fill="#e2e8f0" font-size="11" text-anchor="middle">Asia – Australia | Hindia – Pasifik</text></svg>`,
                     mediaCaption: "Ilustrasi posisi silang wilayah kepulauan Indonesia.",
                     threadPairs: [
-                        { id: "t1", emoji: "🌧️", imgLabel: "Angin Muson Barat", text: "Bertiup Oktober–April dari Asia membawa uap air (musim hujan)." },
-                        { id: "t2", emoji: "☀️", imgLabel: "Angin Muson Timur", text: "Bertiup April–Oktober dari Australia yang kering (musim kemarau)." },
-                        { id: "t3", emoji: "🚢", imgLabel: "Posisi Silang", text: "Menjadikan perairan Indonesia jalur transit pelayaran internasional." }
+                        { id: "t1", emoji: "🌧️", imgUrl: "", imgLabel: "Angin Muson Barat", text: "Bertiup Oktober–April dari Asia membawa uap air (musim hujan)." },
+                        { id: "t2", emoji: "☀️", imgUrl: "", imgLabel: "Angin Muson Timur", text: "Bertiup April–Oktober dari Australia yang kering (musim kemarau)." },
+                        { id: "t3", emoji: "🚢", imgUrl: "", imgLabel: "Posisi Silang", text: "Menjadikan perairan Indonesia jalur transit pelayaran internasional." }
                     ],
                     dragItems: [
-                        { id: "d1", emoji: "🌾", label: "Pertanian Padi", targetDesc: "Cocok ditanam pada awal musim hujan saat pasokan air melimpah." },
-                        { id: "d2", emoji: "⚓", label: "Pelabuhan Hub", targetDesc: "Dikembangkan di Selat Malaka untuk melayani kapal dagang dunia." },
-                        { id: "d3", emoji: "☀️", label: "Tambak Garam", targetDesc: "Optimal diproduksi nelayan pesisir saat puncak musim kemarau." }
+                        { id: "d1", emoji: "🌾", imgUrl: "", label: "Pertanian Padi", targetDesc: "Cocok ditanam pada awal musim hujan saat pasokan air melimpah." },
+                        { id: "d2", emoji: "⚓", imgUrl: "", label: "Pelabuhan Hub", targetDesc: "Dikembangkan di Selat Malaka untuk melayani kapal dagang dunia." },
+                        { id: "d3", emoji: "☀️", imgUrl: "", label: "Tambak Garam", targetDesc: "Optimal diproduksi nelayan pesisir saat puncak musim kemarau." }
                     ],
                     reflectionQ: "Bagaimana perubahan pola musim hujan dan kemarau berdampak pada petani di daerah tempat tinggalmu?"
                 }
@@ -68,13 +67,13 @@ document.addEventListener("DOMContentLoaded", async function() {
                     defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#451a03;"><text x="180" y="92" fill="#fbbf24" font-size="15" font-weight="bold" text-anchor="middle">JALUR REMPAH NUSANTARA</text><text x="180" y="114" fill="#fde68a" font-size="11" text-anchor="middle">Maluku • Sumatra • Jawa • Dunia</text></svg>`,
                     mediaCaption: "Jaringan pelayaran rempah kepulauan Nusantara.",
                     threadPairs: [
-                        { id: "t1", emoji: "🌿", imgLabel: "Cengkih & Pala", text: "Komoditas rempah endemik dari Kepulauan Maluku." },
-                        { id: "t2", emoji: "🕌", imgLabel: "Akulturasi Budaya", text: "Perpaduan budaya lokal dan pendatang di kota pelabuhan." },
-                        { id: "t3", emoji: "⛵", imgLabel: "Perahu Pinisi", text: "Teknologi maritim kebanggaan pelaut Nusantara." }
+                        { id: "t1", emoji: "🌿", imgUrl: "", imgLabel: "Cengkih & Pala", text: "Komoditas rempah endemik dari Kepulauan Maluku." },
+                        { id: "t2", emoji: "🕌", imgUrl: "", imgLabel: "Akulturasi Budaya", text: "Perpaduan budaya lokal dan pendatang di kota pelabuhan." },
+                        { id: "t3", emoji: "⛵", imgUrl: "", imgLabel: "Perahu Pinisi", text: "Teknologi maritim kebanggaan pelaut Nusantara." }
                     ],
                     dragItems: [
-                        { id: "d1", emoji: "🤝", label: "Toleransi", targetDesc: "Sikap saling menghormati keragaman suku dan agama hasil interaksi sejarah." },
-                        { id: "d2", emoji: "🏛️", label: "Cagar Budaya", targetDesc: "Pelestarian bangunan pelabuhan kuno sebagai wisata edukasi sejarah." }
+                        { id: "d1", emoji: "🤝", imgUrl: "", label: "Toleransi", targetDesc: "Sikap saling menghormati keragaman suku dan agama hasil interaksi sejarah." },
+                        { id: "d2", emoji: "🏛️", imgUrl: "", label: "Cagar Budaya", targetDesc: "Pelestarian bangunan pelabuhan kuno sebagai wisata edukasi sejarah." }
                     ],
                     reflectionQ: "Mengapa perdagangan rempah di masa lalu mampu menciptakan masyarakat Indonesia yang majemuk?"
                 }
@@ -97,12 +96,12 @@ document.addEventListener("DOMContentLoaded", async function() {
                     defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#064e3b;"><text x="180" y="92" fill="#34d399" font-size="15" font-weight="bold" text-anchor="middle">EKONOMI KREATIF &amp; DIGITAL</text><text x="180" y="114" fill="#a7f3d0" font-size="11" text-anchor="middle">Nilai Tambah • Inovasi • Akses Pasar</text></svg>`,
                     mediaCaption: "Transformasi ekonomi lokal menuju pasar digital.",
                     threadPairs: [
-                        { id: "t1", emoji: "🏭", imgLabel: "Hilirisasi", text: "Mengolah bahan mentah menjadi produk bernilai jual tinggi." },
-                        { id: "t2", emoji: "📱", imgLabel: "Lokapasar Digital", text: "Memperluas jangkauan pemasaran UMKM tanpa batas wilayah." }
+                        { id: "t1", emoji: "🏭", imgUrl: "", imgLabel: "Hilirisasi", text: "Mengolah bahan mentah menjadi produk bernilai jual tinggi." },
+                        { id: "t2", emoji: "📱", imgUrl: "", imgLabel: "Lokapasar Digital", text: "Memperluas jangkauan pemasaran UMKM tanpa batas wilayah." }
                     ],
                     dragItems: [
-                        { id: "d1", emoji: "📦", label: "Kemasan Modern", targetDesc: "Meningkatkan daya tarik produk pangan lokal di pasar modern." },
-                        { id: "d2", emoji: "💳", label: "Pembayaran QRIS", targetDesc: "Memudahkan transaksi non-tunai bagi pedagang kecil." }
+                        { id: "d1", emoji: "📦", imgUrl: "", label: "Kemasan Modern", targetDesc: "Meningkatkan daya tarik produk pangan lokal di pasar modern." },
+                        { id: "d2", emoji: "💳", imgUrl: "", label: "Pembayaran QRIS", targetDesc: "Memudahkan transaksi non-tunai bagi pedagang kecil." }
                     ],
                     reflectionQ: "Produk lokal apa di daerahmu yang berpotensi dikembangkan melalui pemasaran digital?"
                 }
@@ -125,12 +124,12 @@ document.addEventListener("DOMContentLoaded", async function() {
                     defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#2e1065;"><text x="180" y="92" fill="#c4b5fd" font-size="15" font-weight="bold" text-anchor="middle">KEARIFAN LOKAL &amp; GLOBALISASI</text><text x="180" y="114" fill="#ddd6fe" font-size="11" text-anchor="middle">Adaptif Teknologi • Berakar pada Budaya</text></svg>`,
                     mediaCaption: "Harmoni nilai lokal dan kemajuan teknologi.",
                     threadPairs: [
-                        { id: "t1", emoji: "🤲", imgLabel: "Gotong Royong", text: "Modal sosial masyarakat dalam menyelesaikan masalah bersama." },
-                        { id: "t2", emoji: "🌐", imgLabel: "Globalisasi", text: "Keterhubungan masyarakat dunia melalui teknologi komunikasi." }
+                        { id: "t1", emoji: "🤲", imgUrl: "", imgLabel: "Gotong Royong", text: "Modal sosial masyarakat dalam menyelesaikan masalah bersama." },
+                        { id: "t2", emoji: "🌐", imgUrl: "", imgLabel: "Globalisasi", text: "Keterhubungan masyarakat dunia melalui teknologi komunikasi." }
                     ],
                     dragItems: [
-                        { id: "d1", emoji: "🌱", label: "Subak / Adat Alam", targetDesc: "Sistem pembagian air tradisional yang menjaga kelestarian lingkungan." },
-                        { id: "d2", emoji: "🛡️", label: "Literasi Digital", targetDesc: "Kemampuan menyaring informasi hoaks di media sosial." }
+                        { id: "d1", emoji: "🌱", imgUrl: "", label: "Subak / Adat Alam", targetDesc: "Sistem pembagian air tradisional yang menjaga kelestarian lingkungan." },
+                        { id: "d2", emoji: "🛡️", imgUrl: "", label: "Literasi Digital", targetDesc: "Kemampuan menyaring informasi hoaks di media sosial." }
                     ],
                     reflectionQ: "Sebutkan satu tradisi gotong royong di lingkunganmu yang masih bertahan hingga sekarang!"
                 }
@@ -165,6 +164,37 @@ document.addEventListener("DOMContentLoaded", async function() {
     let savedNotes = {};
     let scoredNotesSet = new Set();
     let completedQuizzesSet = new Set();
+
+    // =========================================================
+    // KOMPRESI OTOMATIS GAMBAR UPLOAD (RINGAN & SIAP SIMPAN CLOUD)
+    // =========================================================
+    function compressImageToDataURL(file, maxSize = 240) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h) {
+                        if (w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+                    } else {
+                        if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(canvas.toDataURL('image/webp', 0.82));
+                };
+                img.onerror = reject;
+                img.src = event.target.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
 
     async function loadFromSupabase() {
         if (!supabaseClient) return;
@@ -715,7 +745,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 
     // =========================================================
-    // LATIHAN PEMAHAMAN: BENANG
+    // LATIHAN PEMAHAMAN: BENANG (MENDUKUNG GAMBAR UPLOAD / EMOJI)
     // =========================================================
     function initThreadGame(pairs) {
         currentThreadPairs = pairs;
@@ -733,7 +763,11 @@ document.addEventListener("DOMContentLoaded", async function() {
             const el = document.createElement('div');
             el.className = 'match-item';
             el.id = `t-left-${item.id}`;
-            el.innerHTML = `<div class="item-emoji-box">${item.emoji}</div><strong>${item.imgLabel}</strong><span class="pin-dot pin-right"></span>`;
+            const visualHtml = (item.imgUrl && item.imgUrl.trim() !== "")
+                ? `<img src="${item.imgUrl}" alt="${item.imgLabel}" class="item-uploaded-img">`
+                : item.emoji;
+
+            el.innerHTML = `<div class="item-emoji-box">${visualHtml}</div><strong>${item.imgLabel}</strong><span class="pin-dot pin-right"></span>`;
             el.addEventListener('click', () => {
                 if (matchedThreadIds.has(item.id)) return;
                 document.querySelectorAll('#thread-left .match-item').forEach(i => i.classList.remove('selected'));
@@ -796,7 +830,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 
     // =========================================================
-    // LATIHAN KONTEKSTUAL: DRAG & DROP + REFLEKSI
+    // LATIHAN KONTEKSTUAL: DRAG & DROP (MENDUKUNG GAMBAR UPLOAD / EMOJI)
     // =========================================================
     function initDragGame(items) {
         currentDragItems = items;
@@ -814,7 +848,12 @@ document.addEventListener("DOMContentLoaded", async function() {
             card.className = 'draggable-card';
             card.id = `drag-card-${item.id}`;
             card.draggable = true;
-            card.innerHTML = `<span style="font-size:1.5rem;">${item.emoji}</span> <span>${item.label}</span>`;
+
+            const visualHtml = (item.imgUrl && item.imgUrl.trim() !== "")
+                ? `<img src="${item.imgUrl}" alt="${item.label}" class="drag-uploaded-img">`
+                : `<span style="font-size:1.5rem;">${item.emoji}</span>`;
+
+            card.innerHTML = `${visualHtml} <span>${item.label}</span>`;
 
             card.addEventListener('dragstart', (e) => {
                 e.dataTransfer.setData('text/plain', item.id);
@@ -920,7 +959,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 
     // =========================================================
-    // ADMIN GURU (TERHUBUNG SUPABASE CLOUD)
+    // ADMIN GURU DENGAN UPLOAD GAMBAR & EMOJI UNTUK LATIHAN
     // =========================================================
     const btnToggleAdmin = document.getElementById('btn-toggle-admin');
     const loginModal = document.getElementById('login-modal');
@@ -1012,28 +1051,106 @@ document.addEventListener("DOMContentLoaded", async function() {
         document.getElementById('edit-sub-gform').value = sub.subGformUrl || '';
         document.getElementById('edit-bab-gform').value = bab.babGformUrl || '';
 
+        // 1. Daftar Latihan Pemahaman (Benang) + Upload Gambar
         const threadDiv = document.getElementById('edit-thread-list');
         threadDiv.innerHTML = '';
-        sub.threadPairs.forEach((p) => {
+        sub.threadPairs.forEach((p, idx) => {
+            const hasImg = p.imgUrl && p.imgUrl.trim() !== "";
+            const previewStyle = hasImg ? "" : "display:none;";
             threadDiv.innerHTML += `
-                <div class="pair-row">
-                    <input type="text" class="t-emoji" value="${p.emoji}">
-                    <input type="text" class="t-label" value="${p.imgLabel}">
-                    <input type="text" class="t-text" value="${p.text}">
+                <div class="admin-pair-card">
+                    <div class="admin-pair-top">
+                        <input type="text" class="t-emoji" value="${p.emoji || '📌'}" title="Ikon Emoji">
+                        <input type="text" class="t-label" value="${p.imgLabel}" placeholder="Judul Konsep">
+                        <input type="text" class="t-text" value="${p.text}" placeholder="Penjelasan Pasangan">
+                    </div>
+                    <div class="admin-upload-bar">
+                        <img src="${p.imgUrl || ''}" class="admin-img-preview t-preview" style="${previewStyle}">
+                        <input type="hidden" class="t-imgurl" value="${p.imgUrl || ''}">
+                        <label class="btn-upload-mini">
+                            🖼️ Upload Gambar
+                            <input type="file" accept="image/*" class="t-file-input" data-idx="${idx}" style="display:none;">
+                        </label>
+                        <button type="button" class="btn-clear-img t-clear-btn" style="${previewStyle}">Hapus Gambar (Pakai Emoji)</button>
+                        <small style="color:#64748b;">Jika gambar di-upload, gambar akan menggantikan emoji pada kartu.</small>
+                    </div>
                 </div>
             `;
         });
 
+        // Event listener upload gambar untuk Latihan Pemahaman
+        threadDiv.querySelectorAll('.t-file-input').forEach((inputEl) => {
+            inputEl.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const card = e.target.closest('.admin-pair-card');
+                const dataUrl = await compressImageToDataURL(file, 220);
+                card.querySelector('.t-imgurl').value = dataUrl;
+                const prev = card.querySelector('.t-preview');
+                prev.src = dataUrl;
+                prev.style.display = 'block';
+                card.querySelector('.t-clear-btn').style.display = 'inline-block';
+            });
+        });
+
+        threadDiv.querySelectorAll('.t-clear-btn').forEach((btnEl) => {
+            btnEl.addEventListener('click', (e) => {
+                const card = e.target.closest('.admin-pair-card');
+                card.querySelector('.t-imgurl').value = '';
+                card.querySelector('.t-preview').style.display = 'none';
+                btnEl.style.display = 'none';
+            });
+        });
+
+        // 2. Daftar Latihan Kontekstual (Drag & Drop) + Upload Gambar
         const dragDiv = document.getElementById('edit-drag-list');
         dragDiv.innerHTML = '';
-        sub.dragItems.forEach((d) => {
+        sub.dragItems.forEach((d, idx) => {
+            const hasImg = d.imgUrl && d.imgUrl.trim() !== "";
+            const previewStyle = hasImg ? "" : "display:none;";
             dragDiv.innerHTML += `
-                <div class="pair-row">
-                    <input type="text" class="d-emoji" value="${d.emoji}">
-                    <input type="text" class="d-label" value="${d.label}">
-                    <input type="text" class="d-desc" value="${d.targetDesc}">
+                <div class="admin-pair-card">
+                    <div class="admin-pair-top">
+                        <input type="text" class="d-emoji" value="${d.emoji || '🎯'}" title="Ikon Emoji">
+                        <input type="text" class="d-label" value="${d.label}" placeholder="Nama Kartu">
+                        <input type="text" class="d-desc" value="${d.targetDesc}" placeholder="Deskripsi Kotak Studi Kasus">
+                    </div>
+                    <div class="admin-upload-bar">
+                        <img src="${d.imgUrl || ''}" class="admin-img-preview d-preview" style="${previewStyle}">
+                        <input type="hidden" class="d-imgurl" value="${d.imgUrl || ''}">
+                        <label class="btn-upload-mini">
+                            🖼️ Upload Gambar Kartu
+                            <input type="file" accept="image/*" class="d-file-input" data-idx="${idx}" style="display:none;">
+                        </label>
+                        <button type="button" class="btn-clear-img d-clear-btn" style="${previewStyle}">Hapus Gambar (Pakai Emoji)</button>
+                        <small style="color:#64748b;">Gambar otomatis dikompresi agar cepat dimuat siswa.</small>
+                    </div>
                 </div>
             `;
+        });
+
+        // Event listener upload gambar untuk Latihan Kontekstual
+        dragDiv.querySelectorAll('.d-file-input').forEach((inputEl) => {
+            inputEl.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const card = e.target.closest('.admin-pair-card');
+                const dataUrl = await compressImageToDataURL(file, 200);
+                card.querySelector('.d-imgurl').value = dataUrl;
+                const prev = card.querySelector('.d-preview');
+                prev.src = dataUrl;
+                prev.style.display = 'block';
+                card.querySelector('.d-clear-btn').style.display = 'inline-block';
+            });
+        });
+
+        dragDiv.querySelectorAll('.d-clear-btn').forEach((btnEl) => {
+            btnEl.addEventListener('click', (e) => {
+                const card = e.target.closest('.admin-pair-card');
+                card.querySelector('.d-imgurl').value = '';
+                card.querySelector('.d-preview').style.display = 'none';
+                btnEl.style.display = 'none';
+            });
         });
     }
 
@@ -1050,12 +1167,12 @@ document.addEventListener("DOMContentLoaded", async function() {
             defaultSvg: `<svg viewBox="0 0 360 190" style="width:100%; display:block; background:#1e293b;"><text x="180" y="100" fill="white" font-size="14" text-anchor="middle">MEDIA PEMBELAJARAN IPS</text></svg>`,
             mediaCaption: "Keterangan media pembelajaran.",
             threadPairs: [
-                { id: "t1", emoji: "🍎", imgLabel: "Konsep A", text: "Penjelasan konsep A yang sesuai." },
-                { id: "t2", emoji: "🍊", imgLabel: "Konsep B", text: "Penjelasan konsep B yang sesuai." }
+                { id: "t1", emoji: "🍎", imgUrl: "", imgLabel: "Konsep A", text: "Penjelasan konsep A yang sesuai." },
+                { id: "t2", emoji: "🍊", imgUrl: "", imgLabel: "Konsep B", text: "Penjelasan konsep B yang sesuai." }
             ],
             dragItems: [
-                { id: "d1", emoji: "🍉", label: "Kartu 1", targetDesc: "Deskripsi kotak tujuan untuk Kartu 1." },
-                { id: "d2", emoji: "🍇", label: "Kartu 2", targetDesc: "Deskripsi kotak tujuan untuk Kartu 2." }
+                { id: "d1", emoji: "🍉", imgUrl: "", label: "Kartu 1", targetDesc: "Deskripsi kotak tujuan untuk Kartu 1." },
+                { id: "d2", emoji: "🍇", imgUrl: "", label: "Kartu 2", targetDesc: "Deskripsi kotak tujuan untuk Kartu 2." }
             ],
             reflectionQ: "Tuliskan pertanyaan analisis kritis untuk siswa di sini.",
             subGformUrl: ""
@@ -1086,23 +1203,25 @@ document.addEventListener("DOMContentLoaded", async function() {
             sub.threadPairs[i].emoji = el.value;
             sub.threadPairs[i].imgLabel = document.querySelectorAll('.t-label')[i].value;
             sub.threadPairs[i].text = document.querySelectorAll('.t-text')[i].value;
+            sub.threadPairs[i].imgUrl = document.querySelectorAll('.t-imgurl')[i].value;
         });
 
         document.querySelectorAll('.d-emoji').forEach((el, i) => {
             sub.dragItems[i].emoji = el.value;
             sub.dragItems[i].label = document.querySelectorAll('.d-label')[i].value;
             sub.dragItems[i].targetDesc = document.querySelectorAll('.d-desc')[i].value;
+            sub.dragItems[i].imgUrl = document.querySelectorAll('.d-imgurl')[i].value;
         });
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify(curriculumData));
         populateAdminSelectors();
-        showAdminToast("⏳ Menyimpan ke Supabase Cloud...");
+        showAdminToast("⏳ Menyimpan perubahan & gambar ke Supabase Cloud...");
 
         const cloudSuccess = await saveToSupabase(curriculumData);
         if (cloudSuccess) {
-            showAdminToast("☁️ Berhasil tersimpan online di Supabase! Semua siswa langsung melihat versi terbaru.");
+            showAdminToast("☁️ Berhasil tersimpan online di Supabase! Semua siswa langsung melihat gambar & soal terbaru.");
         } else {
-            showAdminToast("💾 Tersimpan di browser (isi URL & Key Supabase di baris 8-9 app.js agar tersimpan online).");
+            showAdminToast("💾 Tersimpan di browser (pastikan URL & Key Supabase terisi agar tersimpan online).");
         }
     });
 
