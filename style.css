@@ -898,3 +898,81 @@ body {
     0% { background-position: 0 0, 22px 22px; }
     100% { background-position: 440px 220px, 462px 242px; }
 }
+/* =========================================================
+   GAMBAR UPLOAD DI KARTU LATIHAN & PANEL ADMIN
+   ========================================================= */
+.item-uploaded-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.drag-uploaded-img {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.admin-pair-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.admin-pair-top {
+    display: grid;
+    grid-template-columns: 70px 1fr 1.6fr;
+    gap: 8px;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .admin-pair-top { grid-template-columns: 1fr; }
+}
+
+.admin-upload-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.admin-img-preview {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    object-fit: cover;
+    background: #f1f5f9;
+}
+
+.btn-upload-mini {
+    background: #0284c7;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-clear-img {
+    background: #fee2e2;
+    color: #991b1b;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
